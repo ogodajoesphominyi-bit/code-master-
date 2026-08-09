@@ -1,0 +1,65 @@
+Build a MOBILE APP called "Rocket Code" using React 18 + Vite + TailwindCSS + shadcn/ui. 
+Make it a PWA with vite-plugin-pwa so it can be installed on Android like a real app.
+
+**UI STYLE: COPY TREBEDIT MOBILE LAYOUT**
+1. Bottom Navigation: Editor | Files | Run | Settings
+2. Full screen Monaco Editor. Dark theme with blue accents. 
+3. Left Drawer for File Explorer. Bottom sheet for Terminal/Output.
+4. Big green "RUN" button fixed at bottom. Mobile first, touch friendly.
+
+**GOAL:** Offline code editor mobile app that can write, autocomplete, and run code in 11 programming languages.
+
+**11 PROGRAMMING LANGUAGES TO SUPPORT:**
+HTML, CSS, JavaScript, PHP, Java, C, C++, C#, Python, Dart, SQL
+
+**EDITOR FEATURES:**
+- Monaco Editor with syntax highlighting for all 11 languages
+- Language selector dropdown at top
+- **IntelliSense Autocomplete** for all 11 languages. Show function suggestions, variables, keywords
+- **Code Snippets**: Preloaded "Hello World" + common snippets for each language
+  HTML: `html5`, `div`, `a`
+  CSS: `flex`, `grid`, `center`
+  JS: `for`, `func`, `log`
+  Python: `for`, `def`, `print`
+  C/C++/Java/C#/Dart/PHP/SQL: `for`, `if`, `class`, `func`
+- Multiple file tabs. Auto-save to IndexedDB
+- Font size, Tab size, Word wrap settings
+
+**EXECUTION RULES:**
+- HTML/CSS/JS: Run instantly in iframe with Live Preview
+- Python: Run with Pyodide WASM in terminal. Support input()
+- SQL: Run with sql.js WASM in terminal  
+- C/C++/Java/C#/Dart/PHP: Show code in editor + "Compile" button that shows simulated output in terminal. Add note: "Server compile coming soon"
+
+**CORE FEATURES:**
+1.  **Editor Tab**
+    - Code editor + Autocomplete + Snippets
+    - Find/Replace
+    - Line numbers, bracket matching
+
+2.  **Files Tab** 
+    - Project folders. Create New File: .html .css .js .py .cpp .java .cs .dart .php .sql
+    - Import/Export Project as .zip
+    - Delete/Rename files
+
+3.  **Run Tab**
+    - Terminal output panel with syntax colored output
+    - Input support for Python
+    - Clear button
+
+4.  **Settings Tab**
+    - "Install App" PWA button
+    - Theme: Dark/Light toggle
+    - Enable/Disable Autocomplete
+    - Backup/Restore all projects as JSON
+
+**TECH STACK:**
+- Frontend: React 18 + Vite + TailwindCSS + shadcn/ui
+- Editor: @monaco-editor/react with monaco-languages and snippets
+- PWA: vite-plugin-pwa with manifest.json
+- Storage: idb-keyval for IndexedDB
+- Execution: iframe, pyodide, sql.js
+- Icons: lucide-react
+- State: Zustand
+
+**IMPORTANT:** Must work 100% offline. App language is English only. Build with 0 errors. Mobile responsive only.
